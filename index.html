@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Explore sample IPL matchups and create a demo ticket booking.">
+    <title>IPL Arena | Experience Matchday</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="brand" href="#home" aria-label="IPL Arena home">
+                <span class="brand-mark">IPL</span>
+                <span class="brand-name">TICKET <strong>ARENA</strong></span>
+            </a>
+            <ul>
+                <li><a href="#matches">Matches</a></li>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#booking">Book Tickets</a></li>
+            </ul>
+            <a href="#booking" class="nav-cta">Find your seat <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">The biggest cricket party</span>
+                <h1>Experience the<br><span>stadium energy live.</span></h1>
+                <p>Every cheer, every boundary, every unforgettable moment. Pick a team, explore the matchday atmosphere, and plan your next cricket experience.</p>
+                <div class="hero-actions">
+                    <a href="#matches" class="btn primary">Explore matches <span aria-hidden="true">↘</span></a>
+                    <a href="#booking" class="btn secondary"><span aria-hidden="true">▶</span> Book tickets</a>
+                </div>
+                <p class="demo-caption">A fan-made demo experience · No official fixtures or real tickets</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="stadium-orbit orbit-one"></div>
+                <div class="stadium-orbit orbit-two"></div>
+                <div class="hero-ball">IPL</div>
+                <div class="hero-art-caption"><span>✦</span> TEN TEAMS. ONE LEAGUE.</div>
+                <div class="hero-score">
+                    <span>THE NEXT MATCHDAY</span>
+                    <strong>STARTS HERE</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="notice-strip" aria-label="Schedule information">
+            <span class="notice-icon" aria-hidden="true">i</span>
+            <p><strong>Fixture notice:</strong> Matchups on this page are examples. Official fixtures, dates, venues, and prices have not been verified.</p>
+            <a href="#matches">Explore schedule <span aria-hidden="true">→</span></a>
+        </section>
+
+        <section id="matches" class="matches-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">Mark your calendar</span>
+                    <h2>Matchday lineup</h2>
+                    <p>Choose a sample matchup to start your demo booking.</p>
+                </div>
+                <span class="section-status"><i></i> SAMPLE LISTINGS</span>
+            </div>
+            <div class="match-grid" id="fixtureGrid"></div>
+
+            <div class="filter-panel">
+                <label for="match">Choose a matchup</label>
+                <select id="match" name="match" required>
+                    <option value="">-- Select Match --</option>
+                    <option value="RCB vs MI">RCB vs Mumbai Indians</option>
+                    <option value="CSK vs KKR">CSK vs Kolkata Knight Riders</option>
+                    <option value="DC vs SRH">Delhi Capitals vs Sunrisers Hyderabad</option>
+                    <option value="RR vs PBKS">Rajasthan Royals vs Punjab Kings</option>
+                    <option value="SRH vs CSK">Sunrisers Hyderabad vs CSK</option>
+                    <option value="KKR vs RCB">KKR vs RCB</option>
+                </select>
+                <a href="#booking" id="viewMatchBtn" class="btn primary">Continue to booking <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <p id="matchDetails" aria-live="polite"></p>
+        </section>
+
+        <section id="teams" class="teams-section">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">Pick your side</span>
+                    <h2>Ten teams. One passion.</h2>
+                    <p>Choose a team to find a sample matchup featuring them.</p>
+                </div>
+                <span class="section-status">THE IPL TEAMS</span>
+            </div>
+            <div class="team-grid" id="teamGrid"></div>
+        </section>
+
+        <section class="booking" id="booking">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">Your matchday starts here</span>
+                    <h2>Plan your experience</h2>
+                </div>
+                <span class="section-status">DEMO BOOKING ONLY</span>
+            </div>
+            <div class="booking-container">
+                <form id="bookingForm" class="booking-form">
+                    <p class="form-intro">Choose a sample match and enter your details to preview a booking confirmation.</p>
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
+
+                    <label for="ticket">Number of Tickets:</label>
+                    <select id="ticket" name="ticket">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+
+                    <label for="stand">Select Stand:</label>
+                    <select id="stand" name="stand">
+                        <option value="General Stand">General Stand</option>
+                        <option value="Premium Stand">Premium Stand</option>
+                        <option value="VIP Stand">VIP Stand</option>
+                    </select>
+
+                    <button type="submit" class="btn primary" style="margin-top: 20px; width: 100%;">Book Tickets</button>
+                </form>
+
+                <aside class="summary">
+                    <span class="section-kicker">Your selection</span>
+                    <h3>Booking summary</h3>
+                    <p id="bookingSummary">Select a match and complete the form to see your booking summary.</p>
+                    <p class="demo-caption">Demo prices only. No payment is collected and no real ticket is issued.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="my-bookings">
+            <h2>Recent demo bookings</h2>
+            <ul id="my-bookings-list">
+                <li>No bookings yet. Your recent ticket confirmations will appear here.</li>
+            </ul>
+        </section>
+
+        <section class="guidelines" id="guidelines">
+            <h2>Match Guidelines and Stadium Rules</h2>
+            <div class="guideline-container">
+                <div class="guideline-card">
+                    <h3>Entry Guidelines</h3>
+                    <ul>
+                        <li>Carry a valid match ticket for entry.</li>
+                        <li>Carry a valid government-issued photo ID.</li>
+                        <li>Arrive at the stadium well before match time.</li>
+                        <li>Follow security checking procedures.</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>Prohibited Items</h3>
+                    <ul>
+                        <li>Outside food and beverages may not be permitted.</li>
+                        <li>Weapons and sharp objects are prohibited.</li>
+                        <li>Fireworks and dangerous materials are prohibited.</li>
+                        <li>Professional cameras may require special permission.</li>
+                    </ul>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>General Instructions</h3>
+                    <ul>
+                        <li>Follow instructions given by stadium officials.</li>
+                        <li>Do not damage stadium property.</li>
+                        <li>Maintain cleanliness inside the stadium.</li>
+                        <li>Do not enter restricted areas.</li>
+                        <li>Tickets are subject to the stadium's terms and conditions.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="#home"><span class="brand-mark">IPL</span><span class="brand-name">TICKET <strong>ARENA</strong></span></a>
+        <p>Fan-made demo experience · Not affiliated with the IPL or any team.</p>
+    </footer>
+
+    <script>
+        const matchData = {
+            "RCB vs MI": { home: "Royal Challengers Bengaluru", away: "Mumbai Indians", date: "Fixture TBA", time: "Time TBA", venue: "M. Chinnaswamy Stadium", city: "Bengaluru" },
+            "CSK vs KKR": { home: "Chennai Super Kings", away: "Kolkata Knight Riders", date: "Fixture TBA", time: "Time TBA", venue: "M. A. Chidambaram Stadium", city: "Chennai" },
+            "DC vs SRH": { home: "Delhi Capitals", away: "Sunrisers Hyderabad", date: "Fixture TBA", time: "Time TBA", venue: "Arun Jaitley Stadium", city: "Delhi" },
+            "RR vs PBKS": { home: "Rajasthan Royals", away: "Punjab Kings", date: "Fixture TBA", time: "Time TBA", venue: "Sawai Mansingh Stadium", city: "Jaipur" },
+            "SRH vs CSK": { home: "Sunrisers Hyderabad", away: "Chennai Super Kings", date: "Fixture TBA", time: "Time TBA", venue: "Rajiv Gandhi International Stadium", city: "Hyderabad" },
+            "KKR vs RCB": { home: "Kolkata Knight Riders", away: "Royal Challengers Bengaluru", date: "Fixture TBA", time: "Time TBA", venue: "Eden Gardens", city: "Kolkata" }
+        };
+
+        const teamData = [
+            { name: "Chennai Super Kings", code: "CSK", city: "Chennai" },
+            { name: "Mumbai Indians", code: "MI", city: "Mumbai" },
+            { name: "Royal Challengers Bengaluru", code: "RCB", city: "Bengaluru" },
+            { name: "Kolkata Knight Riders", code: "KKR", city: "Kolkata" },
+            { name: "Sunrisers Hyderabad", code: "SRH", city: "Hyderabad" },
+            { name: "Delhi Capitals", code: "DC", city: "Delhi" },
+            { name: "Rajasthan Royals", code: "RR", city: "Jaipur" },
+            { name: "Punjab Kings", code: "PBKS", city: "New Chandigarh" },
+            { name: "Gujarat Titans", code: "GT", city: "Ahmedabad" },
+            { name: "Lucknow Super Giants", code: "LSG", city: "Lucknow" }
+        ];
+
+        const standPrices = {
+            "General Stand": 1500,
+            "Premium Stand": 2800,
+            "VIP Stand": 4500
+        };
+
+        const chosenMatch = document.getElementById("match");
+        const matchDetails = document.getElementById("matchDetails");
+        const bookingForm = document.getElementById("bookingForm");
+        const bookingSummary = document.getElementById("bookingSummary");
+        const myBookingsList = document.getElementById("my-bookings-list");
+        const fixtureGrid = document.getElementById("fixtureGrid");
+        const teamGrid = document.getElementById("teamGrid");
+
+        function showMatch() {
+            const selectedMatch = chosenMatch.value;
+
+            if (!selectedMatch || !matchData[selectedMatch]) {
+                matchDetails.textContent = "Choose one of the sample matchups above to see its details.";
+                updateBookingSummary();
+                return;
+            }
+
+            const details = matchData[selectedMatch];
+            matchDetails.textContent = `${selectedMatch} · ${details.date} · ${details.time} · ${details.venue}, ${details.city}`;
+            document.querySelectorAll(".fixture-card").forEach((card) => {
+                card.classList.toggle("selected", card.dataset.match === selectedMatch);
+                card.setAttribute("aria-pressed", String(card.dataset.match === selectedMatch));
+            });
+            updateBookingSummary();
+        }
+
+        function renderFixtureCards() {
+            Object.entries(matchData).forEach(([matchName, match], index) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "fixture-card";
+                card.dataset.match = matchName;
+                card.setAttribute("aria-pressed", "false");
+                card.innerHTML = `
+                    <span class="fixture-topline"><span>DEMO MATCH ${String(index + 1).padStart(2, "0")}</span><span class="sample-dot">SAMPLE</span></span>
+                    <span class="matchup">
+                        <span class="team-side"><span class="team-emblem">${matchName.split(" vs ")[0]}</span><strong>${match.home}</strong><small>${matchName.split(" vs ")[0]}</small></span>
+                        <span class="versus">VS</span>
+                        <span class="team-side"><span class="team-emblem">${matchName.split(" vs ")[1]}</span><strong>${match.away}</strong><small>${matchName.split(" vs ")[1]}</small></span>
+                    </span>
+                    <span class="match-meta"><span><i>◷</i><span><strong>${match.date}</strong><small>${match.time}</small></span></span><span><i>⌖</i><span><strong>${match.venue}</strong><small>${match.city}</small></span></span></span>
+                    <span class="fixture-bottom"><span>Dates & prices are demo placeholders</span><span class="fixture-link">Book tickets ↗</span></span>
+                `;
+
+                card.addEventListener("click", () => {
+                    chosenMatch.value = matchName;
+                    showMatch();
+                });
+
+                fixtureGrid.appendChild(card);
+            });
+        }
+
+        function renderTeams() {
+            teamData.forEach((team) => {
+                const card = document.createElement("article");
+                card.className = "team-card";
+                card.innerHTML = `<span class="team-card-code">${team.code}</span><span class="team-card-star" aria-hidden="true">✦</span><span class="team-card-emblem">${team.code}</span><h3>${team.name}</h3><p>${team.city}</p>`;
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "team-select";
+                button.textContent = "View sample match ↗";
+                button.addEventListener("click", () => {
+                    const match = Object.keys(matchData).find((matchName) => {
+                        const fixture = matchData[matchName];
+                        return fixture.home === team.name || fixture.away === team.name;
+                    });
+                    if (match) {
+                        chosenMatch.value = match;
+                        showMatch();
+                        document.getElementById("matches").scrollIntoView({ behavior: "smooth" });
+                    } else {
+                        matchDetails.textContent = `No sample match for ${team.name} is listed yet.`;
+                        document.getElementById("matches").scrollIntoView({ behavior: "smooth" });
+                    }
+                });
+                card.appendChild(button);
+                teamGrid.appendChild(card);
+            });
+        }
+
+        function updateBookingSummary() {
+            const match = chosenMatch.value;
+            const stand = bookingForm.querySelector("#stand").value;
+            const ticketCount = Number(bookingForm.querySelector("#ticket").value);
+
+            if (!match) {
+                bookingSummary.textContent = "Choose a sample matchup to preview your selection.";
+                return;
+            }
+
+            const total = standPrices[stand] * ticketCount;
+            bookingSummary.innerHTML = `<strong>${match}</strong><br>${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} · ${stand}<br><strong>Demo total: ₹${total.toLocaleString("en-IN")}</strong>`;
+        }
+
+        document.getElementById("viewMatchBtn").addEventListener("click", (event) => {
+            if (!chosenMatch.value) {
+                event.preventDefault();
+                showMatch();
+            }
+        });
+        chosenMatch.addEventListener("change", showMatch);
+        bookingForm.querySelector("#stand").addEventListener("change", updateBookingSummary);
+        bookingForm.querySelector("#ticket").addEventListener("change", updateBookingSummary);
+
+        function renderBookings() {
+            let bookings;
+            try {
+                bookings = JSON.parse(localStorage.getItem("ipl-bookings") || "[]");
+            } catch (error) {
+                myBookingsList.textContent = "Saved bookings could not be read in this browser.";
+                console.error("Could not read saved demo bookings.", error);
+                return;
+            }
+
+            if (!bookings.length) {
+                myBookingsList.innerHTML = "<li>No demo bookings yet. Your saved previews will appear here.</li>";
+                return;
+            }
+
+            myBookingsList.replaceChildren();
+            bookings.forEach((booking) => {
+                const item = document.createElement("li");
+                item.textContent = `${booking.name} · ${booking.ticketCount} ${booking.ticketCount > 1 ? "tickets" : "ticket"} for ${booking.match} · ${booking.stand} · Demo only`;
+                myBookingsList.appendChild(item);
+            });
+        }
+
+        bookingForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const formData = new FormData(bookingForm);
+            const name = String(formData.get("name") || "").trim();
+            const email = String(formData.get("email") || "").trim();
+            const phone = String(formData.get("phone") || "").trim();
+            const ticketCount = Number(formData.get("ticket"));
+            const stand = String(formData.get("stand") || "");
+            const match = chosenMatch.value;
+
+            if (!match || !matchData[match]) {
+                bookingSummary.textContent = "Please select a sample match before continuing.";
+                return;
+            }
+
+            if (!name || !email || !phone || !standPrices[stand] || !Number.isInteger(ticketCount) || ticketCount < 1 || ticketCount > 5) {
+                bookingSummary.textContent = "Please check your details and select a valid ticket quantity and stand.";
+                return;
+            }
+
+            const booking = {
+                name,
+                email,
+                phone,
+                ticketCount,
+                stand,
+                match
+            };
+
+            let bookings;
+            try {
+                bookings = JSON.parse(localStorage.getItem("ipl-bookings") || "[]");
+                bookings.unshift(booking);
+                localStorage.setItem("ipl-bookings", JSON.stringify(bookings));
+            } catch (error) {
+                bookingSummary.textContent = "Your demo booking could not be saved in this browser. Check storage permissions and try again.";
+                console.error("Could not save demo booking.", error);
+                return;
+            }
+
+            const total = standPrices[stand] * ticketCount;
+            bookingSummary.textContent = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
+            renderBookings();
+            bookingForm.reset();
+        });
+
+        renderFixtureCards();
+        renderTeams();
+        renderBookings();
+        updateBookingSummary();
+    </script>
+</body>
+</html>

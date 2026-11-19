@@ -715,6 +715,10 @@ section h2 {
         #0b192b;
 }
 
+.booking-page {
+    margin: 40px 0 70px;
+}
+
 .booking-container {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.8fr);
@@ -747,6 +751,61 @@ section h2 {
 .booking-form select {
     width: 100%;
     outline: none;
+}
+
+.booking-form .booking-preferences {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.booking-form .booking-preferences legend {
+    padding: 0 6px;
+    color: #d5e0ef;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.booking-form .choice {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #c0cede;
+    font-weight: 400;
+}
+
+.booking-form .choice input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    accent-color: var(--blue-light);
+}
+
+.booking-form .updates-choice {
+    margin-top: 17px;
+}
+
+.booking-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.booking-form .form-actions .btn {
+    flex: 1 1 180px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.booking-form .form-status {
+    min-height: 1.65em;
+    margin-top: 14px;
+    color: #a9d2ff;
 }
 
 .booking-form input:focus,

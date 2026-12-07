@@ -198,6 +198,31 @@
             "KKR vs RCB": { home: "Kolkata Knight Riders", away: "Royal Challengers Bengaluru", date: "Fixture TBA", time: "Time TBA", venue: "Eden Gardens", city: "Kolkata" }
         };
 
+        const teamColors = {
+            CSK: "#f2b51d",
+            MI: "#1687ff",
+            RCB: "#ed334e",
+            KKR: "#a77bff",
+            SRH: "#ff812e",
+            DC: "#47a8ff",
+            RR: "#ef63a4",
+            PBKS: "#e94b57"
+        };
+
+        const matchPhoto = {
+            src: "assets/matches/night-cricket-match.jpg",
+            alt: "Night cricket match at a packed professional stadium",
+            caption: "PRO MATCHDAY ATMOSPHERE",
+            position: "62%"
+        };
+
+        const rcbCelebrationPhoto = {
+            src: "assets/matches/stadium-fireworks.jpg",
+            alt: "Colorful fireworks above a packed stadium at night",
+            caption: "RCB-INSPIRED CELEBRATION",
+            position: "52%"
+        };
+
         const teamData = [
             { name: "Chennai Super Kings", code: "CSK", city: "Chennai" },
             { name: "Mumbai Indians", code: "MI", city: "Mumbai" },
@@ -239,17 +264,23 @@
 
         function renderFixtureCards() {
             Object.entries(matchData).forEach(([matchName, match], index) => {
+                const [homeCode, awayCode] = matchName.split(" vs ");
+                const photo = homeCode === "RCB" || awayCode === "RCB" ? rcbCelebrationPhoto : matchPhoto;
                 const card = document.createElement("button");
                 card.type = "button";
                 card.className = "fixture-card";
                 card.dataset.match = matchName;
                 card.setAttribute("aria-pressed", "false");
+                card.style.setProperty("--home-color", teamColors[homeCode]);
+                card.style.setProperty("--away-color", teamColors[awayCode]);
+                card.style.setProperty("--photo-position", photo.position);
                 card.innerHTML = `
+                    <span class="fixture-photo"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"><span class="fixture-photo-caption">${photo.caption}</span></span>
                     <span class="fixture-topline"><span>DEMO MATCH ${String(index + 1).padStart(2, "0")}</span><span class="sample-dot">SAMPLE</span></span>
                     <span class="matchup">
-                        <span class="team-side"><span class="team-emblem">${matchName.split(" vs ")[0]}</span><strong>${match.home}</strong><small>${matchName.split(" vs ")[0]}</small></span>
+                        <span class="team-side"><span class="team-emblem" style="--team-color: ${teamColors[homeCode]}" aria-hidden="true"><span class="team-emblem-star">✦</span><strong>${homeCode}</strong><span class="team-emblem-label">TEAM</span></span><strong>${match.home}</strong><small>${homeCode}</small></span>
                         <span class="versus">VS</span>
-                        <span class="team-side"><span class="team-emblem">${matchName.split(" vs ")[1]}</span><strong>${match.away}</strong><small>${matchName.split(" vs ")[1]}</small></span>
+                        <span class="team-side"><span class="team-emblem" style="--team-color: ${teamColors[awayCode]}" aria-hidden="true"><span class="team-emblem-star">✦</span><strong>${awayCode}</strong><span class="team-emblem-label">TEAM</span></span><strong>${match.away}</strong><small>${awayCode}</small></span>
                     </span>
                     <span class="match-meta"><span><i>◷</i><span><strong>${match.date}</strong><small>${match.time}</small></span></span><span><i>⌖</i><span><strong>${match.venue}</strong><small>${match.city}</small></span></span></span>
                     <span class="fixture-bottom"><span>Dates & prices are demo placeholders</span><span class="fixture-link">Book tickets ↗</span></span>

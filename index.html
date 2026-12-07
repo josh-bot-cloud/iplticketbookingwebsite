@@ -391,6 +391,7 @@
 
             const total = standPrices[stand] * ticketCount;
             bookingSummary.textContent = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
+            showToast("Demo booking confirmed!");
             renderBookings();
             bookingForm.reset();
         });
@@ -400,5 +401,6 @@
         renderBookings();
         updateBookingSummary();
     </script>
+    <script src="app.js"></script>
 </body>
 </html>

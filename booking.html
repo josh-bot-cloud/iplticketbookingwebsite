@@ -87,9 +87,10 @@
                 </form>
 
                 <aside class="summary">
-                    <span class="section-kicker">Please note</span>
-                    <h3>Demo experience</h3>
-                    <p>This fan-made form is for demonstration only. No payment is collected and no real ticket or reservation is issued.</p>
+                    <span class="section-kicker">Your selection</span>
+                    <h3>Booking summary</h3>
+                    <p id="bookingSummary" aria-live="polite" aria-atomic="true">Choose a match and stand to see your booking summary.</p>
+                    <p class="demo-caption">Demo prices only. No payment is collected and no real ticket is issued.</p>
                 </aside>
             </div>
         </section>
@@ -117,5 +118,6 @@
             bookingMessage.textContent = "";
         });
     </script>
+    <script src="app.js"></script>
 </body>
 </html>

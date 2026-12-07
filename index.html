@@ -119,8 +119,9 @@
                     <label for="ticket">Number of Tickets:</label>
                     <input type="number" id="ticket" name="ticket" min="1" max="5" step="1" value="1" required>
 
-                    <label for="stand">Select Stand:</label>
-                    <select id="stand" name="stand">
+                    <label for="stand">Stand Category:</label>
+                    <select id="stand" name="stand" required>
+                        <option value="" selected disabled>-- Select Stand Category --</option>
                         <option value="General Stand">General Stand</option>
                         <option value="Premium Stand">Premium Stand</option>
                         <option value="VIP Stand">VIP Stand</option>
@@ -132,7 +133,7 @@
                 <aside class="summary">
                     <span class="section-kicker">Your selection</span>
                     <h3>Booking summary</h3>
-                    <p id="bookingSummary">Select a match and complete the form to see your booking summary.</p>
+                    <p id="bookingSummary" aria-live="polite" aria-atomic="true">Select a match and stand to see your booking summary.</p>
                     <p class="demo-caption">Demo prices only. No payment is collected and no real ticket is issued.</p>
                 </aside>
             </div>

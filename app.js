@@ -24,10 +24,14 @@ const standPrices = {
     "VIP Stand": 4500
 };
 
-function updateBookingSummary() {
-    const match = document.getElementById("match");
-    const stand = document.querySelector("#stand");
-    const ticketInput = document.querySelector("#ticket");
+function updateBookingSummary(form = document.querySelector("#bookingForm, #ticketBookingForm")) {
+    if (!form) {
+        return;
+    }
+
+    const match = form.querySelector("#match");
+    const stand = form.querySelector("#stand");
+    const ticketInput = form.querySelector("#ticket, #ticketCount");
     const summary = document.getElementById("bookingSummary");
 
     if (!match || !stand || !ticketInput || !summary) {
@@ -52,12 +56,12 @@ function updateBookingSummary() {
     summary.innerHTML = `<strong>${selectedMatch}</strong><br>${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} · ${selectedStand}<br><strong>Demo total: ₹${total.toLocaleString("en-IN")}</strong>`;
 }
 
-const summaryForm = document.getElementById("bookingForm");
+const summaryForm = document.querySelector("#bookingForm, #ticketBookingForm");
 
 if (summaryForm) {
     const matchSelect = summaryForm.querySelector("#match");
     const standSelect = summaryForm.querySelector("#stand");
-    const ticketInput = summaryForm.querySelector("#ticket");
+    const ticketInput = summaryForm.querySelector("#ticket, #ticketCount");
 
     [matchSelect, standSelect, ticketInput].forEach((control) => {
         if (!control) {
@@ -65,17 +69,17 @@ if (summaryForm) {
         }
 
         control.addEventListener("change", () => {
-            updateBookingSummary();
+            updateBookingSummary(summaryForm);
             showToast("Booking summary updated.");
         });
     });
 
     ticketInput.addEventListener("input", () => {
-        updateBookingSummary();
+        updateBookingSummary(summaryForm);
         showToast("Booking summary updated.");
     });
 
-    updateBookingSummary();
+    updateBookingSummary(summaryForm);
 }
 
 const scheduleGrid = document.getElementById("fixtureGrid");

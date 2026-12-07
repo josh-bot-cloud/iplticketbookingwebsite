@@ -52,8 +52,9 @@ function updateBookingSummary(form = document.querySelector("#bookingForm, #tick
         return;
     }
 
-    const total = standPrices[selectedStand] * ticketCount;
-    summary.innerHTML = `<strong>${selectedMatch}</strong><br>${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} · ${selectedStand}<br><strong>Demo total: ₹${total.toLocaleString("en-IN")}</strong>`;
+    const pricePerTicket = standPrices[selectedStand];
+    const total = pricePerTicket * ticketCount;
+    summary.innerHTML = `<strong>${selectedMatch}</strong><br>${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} · ${selectedStand}<br>₹${pricePerTicket.toLocaleString("en-IN")} each × ${ticketCount}<br><strong>Estimated total: ₹${total.toLocaleString("en-IN")}</strong>`;
 }
 
 const summaryForm = document.querySelector("#bookingForm, #ticketBookingForm");
@@ -77,6 +78,10 @@ if (summaryForm) {
     ticketInput.addEventListener("input", () => {
         updateBookingSummary(summaryForm);
         showToast("Booking summary updated.");
+    });
+
+    summaryForm.addEventListener("reset", () => {
+        setTimeout(() => updateBookingSummary(summaryForm), 0);
     });
 
     updateBookingSummary(summaryForm);

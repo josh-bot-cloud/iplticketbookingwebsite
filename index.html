@@ -122,9 +122,9 @@
                     <label for="stand">Stand Category:</label>
                     <select id="stand" name="stand" required>
                         <option value="" selected disabled>-- Select Stand Category --</option>
-                        <option value="General Stand">General Stand</option>
-                        <option value="Premium Stand">Premium Stand</option>
-                        <option value="VIP Stand">VIP Stand</option>
+                        <option value="General Stand">General Stand — ₹1,500 per ticket</option>
+                        <option value="Premium Stand">Premium Stand — ₹2,800 per ticket</option>
+                        <option value="VIP Stand">VIP Stand — ₹4,500 per ticket</option>
                     </select>
 
                     <button type="submit" class="btn primary" style="margin-top: 20px; width: 100%;">Book Tickets</button>
@@ -395,8 +395,9 @@
                 return;
             }
 
-            const total = standPrices[stand] * ticketCount;
-            bookingSummary.textContent = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
+            const pricePerTicket = standPrices[stand];
+            const total = pricePerTicket * ticketCount;
+            bookingSummary.textContent = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. ₹${pricePerTicket.toLocaleString("en-IN")} per ticket · Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
             showToast("Demo booking confirmed!");
             renderBookings();
             bookingForm.reset();

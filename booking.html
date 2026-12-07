@@ -62,9 +62,9 @@
                     <label for="stand">Stand Category</label>
                     <select id="stand" name="stand" required>
                         <option value="" selected disabled>Choose a stand category</option>
-                        <option value="General Stand">General Stand</option>
-                        <option value="Premium Stand">Premium Stand</option>
-                        <option value="VIP Stand">VIP Stand</option>
+                        <option value="General Stand">General Stand — ₹1,500 per ticket</option>
+                        <option value="Premium Stand">Premium Stand — ₹2,800 per ticket</option>
+                        <option value="VIP Stand">VIP Stand — ₹4,500 per ticket</option>
                     </select>
 
                     <label for="ticketCount">Number of Tickets</label>
@@ -111,7 +111,12 @@
         bookingForm.addEventListener("submit", (event) => {
             event.preventDefault();
             const name = bookingForm.elements.name.value.trim();
-            bookingMessage.textContent = `Thanks, ${name}. Your demo booking details are valid. No ticket has been issued.`;
+            const match = bookingForm.elements.match.value;
+            const stand = bookingForm.elements.stand.value;
+            const ticketCount = Number(bookingForm.elements.ticketCount.value);
+            const pricePerTicket = standPrices[stand];
+            const total = pricePerTicket * ticketCount;
+            bookingMessage.textContent = `Thanks, ${name}. Your demo booking for ${match} has ${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} in ${stand}. ₹${pricePerTicket.toLocaleString("en-IN")} per ticket · Estimated total: ₹${total.toLocaleString("en-IN")}. No ticket has been issued.`;
         });
 
         bookingForm.addEventListener("reset", () => {

@@ -66,16 +66,7 @@
             <div class="match-grid" id="fixtureGrid"></div>
 
             <div class="filter-panel">
-                <label for="match">Choose a matchup</label>
-                <select id="match" name="match" required>
-                    <option value="">-- Select Match --</option>
-                    <option value="RCB vs MI">RCB vs Mumbai Indians</option>
-                    <option value="CSK vs KKR">CSK vs Kolkata Knight Riders</option>
-                    <option value="DC vs SRH">Delhi Capitals vs Sunrisers Hyderabad</option>
-                    <option value="RR vs PBKS">Rajasthan Royals vs Punjab Kings</option>
-                    <option value="SRH vs CSK">Sunrisers Hyderabad vs CSK</option>
-                    <option value="KKR vs RCB">KKR vs RCB</option>
-                </select>
+                <p>Select a sample matchup from the lineup or in the booking form.</p>
                 <a href="#booking" id="viewMatchBtn" class="btn primary">Continue to booking <span aria-hidden="true">↗</span></a>
             </div>
 
@@ -104,7 +95,18 @@
             </div>
             <div class="booking-container">
                 <form id="bookingForm" class="booking-form">
-                    <p class="form-intro">Choose a sample match and enter your details to preview a booking confirmation.</p>
+                    <p class="form-intro">Choose a sample match, stand, and ticket quantity to preview your booking total.</p>
+                    <label for="match">Choose a Match:</label>
+                    <select id="match" name="match" required>
+                        <option value="">-- Select Match --</option>
+                        <option value="RCB vs MI">RCB vs Mumbai Indians</option>
+                        <option value="CSK vs KKR">CSK vs Kolkata Knight Riders</option>
+                        <option value="DC vs SRH">Delhi Capitals vs Sunrisers Hyderabad</option>
+                        <option value="RR vs PBKS">Rajasthan Royals vs Punjab Kings</option>
+                        <option value="SRH vs CSK">Sunrisers Hyderabad vs CSK</option>
+                        <option value="KKR vs RCB">KKR vs RCB</option>
+                    </select>
+
                     <label for="name">Name:</label>
                     <input type="text" id="name" name="name" placeholder="Enter your full name" required>
 
@@ -115,13 +117,7 @@
                     <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
 
                     <label for="ticket">Number of Tickets:</label>
-                    <select id="ticket" name="ticket">
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                    </select>
+                    <input type="number" id="ticket" name="ticket" min="1" max="5" step="1" value="1" required>
 
                     <label for="stand">Select Stand:</label>
                     <select id="stand" name="stand">
@@ -214,12 +210,6 @@
             { name: "Lucknow Super Giants", code: "LSG", city: "Lucknow" }
         ];
 
-        const standPrices = {
-            "General Stand": 1500,
-            "Premium Stand": 2800,
-            "VIP Stand": 4500
-        };
-
         const chosenMatch = document.getElementById("match");
         const matchDetails = document.getElementById("matchDetails");
         const bookingForm = document.getElementById("bookingForm");
@@ -301,20 +291,6 @@
             });
         }
 
-        function updateBookingSummary() {
-            const match = chosenMatch.value;
-            const stand = bookingForm.querySelector("#stand").value;
-            const ticketCount = Number(bookingForm.querySelector("#ticket").value);
-
-            if (!match) {
-                bookingSummary.textContent = "Choose a sample matchup to preview your selection.";
-                return;
-            }
-
-            const total = standPrices[stand] * ticketCount;
-            bookingSummary.innerHTML = `<strong>${match}</strong><br>${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} · ${stand}<br><strong>Demo total: ₹${total.toLocaleString("en-IN")}</strong>`;
-        }
-
         document.getElementById("viewMatchBtn").addEventListener("click", (event) => {
             if (!chosenMatch.value) {
                 event.preventDefault();
@@ -322,8 +298,6 @@
             }
         });
         chosenMatch.addEventListener("change", showMatch);
-        bookingForm.querySelector("#stand").addEventListener("change", updateBookingSummary);
-        bookingForm.querySelector("#ticket").addEventListener("change", updateBookingSummary);
 
         function renderBookings() {
             let bookings;
@@ -399,7 +373,6 @@
         renderFixtureCards();
         renderTeams();
         renderBookings();
-        updateBookingSummary();
     </script>
     <script src="app.js"></script>
 </body>

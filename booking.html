@@ -1,131 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07111f">
-    <meta name="description" content="Book sample IPL match tickets in this fan-made demo.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content="0; url=index.html#booking" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ticket Booking | IPL Arena</title>
-    <link rel="stylesheet" href="CSS/style.css">
-</head>
-<body>
-    <header>
-        <nav aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="IPL Arena home">
-                <span class="brand-mark">IPL</span>
-                <span class="brand-name">TICKET <strong>ARENA</strong></span>
-            </a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
-                <span></span><span></span><span></span>
-            </button>
-            <ul class="nav-links" id="primaryNav">
-                <li><a href="index.html#matches">Matches</a></li>
-                <li><a href="index.html#teams">Teams</a></li>
-                <li><a href="booking.html" aria-current="page">Book Tickets</a></li>
-                <li><a href="index.html" class="nav-cta">Back to home <span aria-hidden="true">↗</span></a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section class="booking booking-page">
-            <div class="section-heading">
-                <div>
-                    <span class="section-kicker">Your matchday starts here</span>
-                    <h2>Ticket booking</h2>
-                    <p>Complete the form to preview a sample booking. All listings are demo placeholders.</p>
-                </div>
-                <span class="section-status">DEMO BOOKING ONLY</span>
-            </div>
-
-            <div class="booking-container">
-                <form id="ticketBookingForm" class="booking-form">
-                    <p class="form-intro">Fields marked as required must be completed before you can submit.</p>
-
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" autocomplete="name" placeholder="Enter your full name" minlength="2" maxlength="80" required>
-
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
-
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Enter your phone number" minlength="7" maxlength="20" pattern="[0-9+\s\(\)\-]{7,20}" title="Enter 7 to 20 characters using digits, spaces, +, parentheses, or hyphens." required>
-
-                    <label for="match">Match Selection</label>
-                    <select id="match" name="match" required>
-                        <option value="" selected disabled>Choose a sample match</option>
-                        <option value="RCB vs MI">RCB vs Mumbai Indians</option>
-                        <option value="CSK vs KKR">CSK vs Kolkata Knight Riders</option>
-                        <option value="DC vs SRH">Delhi Capitals vs Sunrisers Hyderabad</option>
-                        <option value="RR vs PBKS">Rajasthan Royals vs Punjab Kings</option>
-                        <option value="SRH vs CSK">Sunrisers Hyderabad vs CSK</option>
-                        <option value="KKR vs RCB">KKR vs RCB</option>
-                    </select>
-
-                    <label for="stand">Stand Category</label>
-                    <select id="stand" name="stand" required>
-                        <option value="" selected disabled>Choose a stand category</option>
-                        <option value="General Stand">General Stand — ₹1,500 per ticket</option>
-                        <option value="Premium Stand">Premium Stand — ₹2,800 per ticket</option>
-                        <option value="VIP Stand">VIP Stand — ₹4,500 per ticket</option>
-                    </select>
-
-                    <label for="ticketCount">Number of Tickets</label>
-                    <input type="number" id="ticketCount" name="ticketCount" min="1" max="5" step="1" value="1" required>
-
-                    <fieldset class="booking-preferences">
-                        <legend>Seating preference (optional)</legend>
-                        <label class="choice"><input type="radio" name="seating" value="no preference" checked> No preference</label>
-                        <label class="choice"><input type="radio" name="seating" value="aisle"> Aisle seat</label>
-                        <label class="choice"><input type="radio" name="seating" value="near entrance"> Near an entrance</label>
-                    </fieldset>
-
-                    <label class="choice updates-choice"><input type="checkbox" name="updates"> Send me matchday updates</label>
-
-                    <div class="form-actions">
-                        <button type="submit" class="btn primary">Submit booking</button>
-                        <button type="reset" class="btn secondary">Reset form</button>
-                    </div>
-                    <p id="bookingMessage" class="form-status" role="status" aria-live="polite"></p>
-                </form>
-
-                <aside class="summary">
-                    <span class="section-kicker">Your selection</span>
-                    <h3>Booking summary</h3>
-                    <p id="bookingSummary" aria-live="polite" aria-atomic="true">Choose a match and stand to see your booking summary.</p>
-                    <p class="demo-caption">Demo prices only. No payment is collected and no real ticket is issued.</p>
-                </aside>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <a class="brand" href="index.html" aria-label="IPL Arena home">
-            <span class="brand-mark">IPL</span>
-            <span class="brand-name">TICKET <strong>ARENA</strong></span>
-        </a>
-        <p>Fan-made demo experience. Sample fixtures only; no real tickets are sold.</p>
-    </footer>
-
-    <script>
-        const bookingForm = document.getElementById("ticketBookingForm");
-        const bookingMessage = document.getElementById("bookingMessage");
-
-        bookingForm.addEventListener("submit", (event) => {
-            event.preventDefault();
-            const name = bookingForm.elements.name.value.trim();
-            const match = bookingForm.elements.match.value;
-            const stand = bookingForm.elements.stand.value;
-            const ticketCount = Number(bookingForm.elements.ticketCount.value);
-            const pricePerTicket = standPrices[stand];
-            const total = pricePerTicket * ticketCount;
-            bookingMessage.textContent = `Thanks, ${name}. Your demo booking for ${match} has ${ticketCount} ${ticketCount > 1 ? "tickets" : "ticket"} in ${stand}. ₹${pricePerTicket.toLocaleString("en-IN")} per ticket · Estimated total: ₹${total.toLocaleString("en-IN")}. No ticket has been issued.`;
-        });
-
-        bookingForm.addEventListener("reset", () => {
-            bookingMessage.textContent = "";
-        });
-    </script>
-    <script src="app.js"></script>
-</body>
+  </head>
+  <body>
+    <p>
+      Booking now lives in the React app.
+      <a href="index.html#booking">Continue to the booking form</a>.
+    </p>
+  </body>
 </html>

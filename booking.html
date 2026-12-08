@@ -10,17 +10,20 @@
 </head>
 <body>
     <header>
-        <nav>
+        <nav aria-label="Main navigation">
             <a class="brand" href="index.html" aria-label="IPL Arena home">
                 <span class="brand-mark">IPL</span>
                 <span class="brand-name">TICKET <strong>ARENA</strong></span>
             </a>
-            <ul>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="primaryNav">
                 <li><a href="index.html#matches">Matches</a></li>
                 <li><a href="index.html#teams">Teams</a></li>
                 <li><a href="booking.html" aria-current="page">Book Tickets</a></li>
+                <li><a href="index.html" class="nav-cta">Back to home <span aria-hidden="true">↗</span></a></li>
             </ul>
-            <a href="index.html" class="nav-cta">Back to home <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
 

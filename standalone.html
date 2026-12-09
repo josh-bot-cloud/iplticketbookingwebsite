@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta
+      name="description"
+      content="Explore sample IPL matchups and create a demo ticket booking."
+    />
+    <title>IPL Arena | Experience Matchday</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="IPL Arena home">
+          <span class="brand-mark">IPL</span>
+          <span class="brand-name">TICKET <strong>ARENA</strong></span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          aria-label="Open navigation menu"
+        >
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#matches">Upcoming Matches</a></li>
+          <li><a href="#teams">Teams</a></li>
+          <li><a href="#booking">Book Tickets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <span class="eyebrow">The biggest cricket party</span>
+          <h1>Experience the<br /><span>stadium energy live.</span></h1>
+          <p>
+            Every cheer, every boundary, every unforgettable moment. Explore
+            sample matchups and plan your next cricket experience.
+          </p>
+          <div class="hero-actions">
+            <a href="#matches" class="btn primary">
+              Upcoming matches <span aria-hidden="true">↘</span>
+            </a>
+            <a href="#booking" class="btn secondary">Book tickets</a>
+          </div>
+          <p class="demo-caption">
+            Fan-made demo · Sample fixtures and prices only · No real tickets
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="stadium-orbit orbit-one"></div>
+          <div class="stadium-orbit orbit-two"></div>
+          <div class="hero-ball">IPL</div>
+          <div class="hero-art-caption"><span>✦</span> SIX TEAMS. ONE LEAGUE.</div>
+          <div class="hero-score">
+            <span>THE NEXT MATCHDAY</span>
+            <strong>STARTS HERE</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="notice-strip" aria-label="Schedule information">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Fixture notice:</strong> The 2027 dates and matchups are
+          illustrative placeholders, not official IPL announcements.
+        </p>
+        <a href="#matches">View matches <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="matches" class="matches-section">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Coming up</span>
+            <h2>Upcoming matches</h2>
+            <p>Select a sample matchup to start a demo booking.</p>
+          </div>
+          <span class="section-status"><i></i> SAMPLE LISTINGS</span>
+        </div>
+        <div class="schedule-toolbar" aria-label="Match schedule controls">
+          <label for="teamFilter">Filter by team</label>
+          <select id="teamFilter">
+            <option value="all">All teams</option>
+            <option value="CSK">Chennai Super Kings</option>
+            <option value="MI">Mumbai Indians</option>
+            <option value="RCB">Royal Challengers Bengaluru</option>
+            <option value="KKR">Kolkata Knight Riders</option>
+            <option value="RR">Rajasthan Royals</option>
+            <option value="SRH">Sunrisers Hyderabad</option>
+          </select>
+          <div class="view-controls" role="group" aria-label="Match display style">
+            <button
+              class="view-button is-active"
+              type="button"
+              data-view="grid"
+              aria-pressed="true"
+            >
+              Grid View
+            </button>
+            <button
+              class="view-button"
+              type="button"
+              data-view="list"
+              aria-pressed="false"
+            >
+              List View
+            </button>
+          </div>
+        </div>
+        <div class="match-grid" id="fixtureGrid"></div>
+        <p class="empty-schedule" id="emptySchedule" hidden>
+          No sample matches are listed for this team yet.
+        </p>
+        <div class="filter-panel">
+          <p>Select a sample matchup from the lineup or in the booking form.</p>
+          <a href="#booking" id="viewMatchBtn" class="btn primary">
+            Continue to booking <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p id="matchDetails" aria-live="polite">
+          Choose a sample matchup above to see its details.
+        </p>
+      </section>
+
+      <section class="teams-section" id="teams">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Pick your side</span>
+            <h2>Teams. One passion.</h2>
+            <p>Choose a team to find a sample matchup featuring them.</p>
+          </div>
+          <span class="section-status">SAMPLE TEAMS</span>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="booking" id="booking">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Your matchday starts here</span>
+            <h2>Plan your experience</h2>
+          </div>
+          <span class="section-status">DEMO BOOKING ONLY</span>
+        </div>
+        <div class="booking-container">
+          <form id="bookingForm" class="booking-form">
+            <p class="form-intro">
+              Choose a sample match, stand, and ticket quantity to preview your
+              booking total.
+            </p>
+            <label for="match">Choose a Match:</label>
+            <select id="match" name="match" required>
+              <option value="">-- Select Match --</option>
+              <option value="RCB vs MI">RCB vs Mumbai Indians</option>
+              <option value="CSK vs KKR">CSK vs Kolkata Knight Riders</option>
+              <option value="RR vs SRH">Rajasthan Royals vs Sunrisers Hyderabad</option>
+              <option value="SRH vs CSK">Sunrisers Hyderabad vs CSK</option>
+              <option value="KKR vs RCB">KKR vs RCB</option>
+              <option value="MI vs RR">Mumbai Indians vs Rajasthan Royals</option>
+            </select>
+
+            <label for="name">Name:</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              required
+            />
+
+            <label for="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email address"
+              required
+            />
+
+            <label for="phone">Phone Number:</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+              required
+            />
+
+            <label for="ticket">Number of Tickets:</label>
+            <input
+              type="number"
+              id="ticket"
+              name="ticket"
+              min="1"
+              max="5"
+              step="1"
+              value="1"
+              required
+            />
+
+            <label for="stand">Stand Category:</label>
+            <select id="stand" name="stand" required>
+              <option value="" selected disabled>-- Select Stand Category --</option>
+              <option value="General Stand">General Stand — ₹1,500 per ticket</option>
+              <option value="Premium Stand">Premium Stand — ₹2,800 per ticket</option>
+              <option value="VIP Stand">VIP Stand — ₹4,500 per ticket</option>
+            </select>
+            <button type="submit" class="btn primary">Book Tickets</button>
+          </form>
+
+          <aside class="summary">
+            <span class="section-kicker">Your selection</span>
+            <h3>Booking summary</h3>
+            <p id="bookingSummary" aria-live="polite" aria-atomic="true">
+              Select a match and stand to see your booking summary.
+            </p>
+            <p class="demo-caption">
+              Demo prices only. No payment is collected and no real ticket is issued.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="my-bookings">
+        <h2>Recent demo bookings</h2>
+        <ul id="my-bookings-list">
+          <li>No bookings yet. Your recent ticket confirmations will appear here.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <a class="brand" href="#home">
+        <span class="brand-mark">IPL</span>
+        <span class="brand-name">TICKET <strong>ARENA</strong></span>
+      </a>
+      <p>Fan-made demo experience · Not affiliated with the IPL or any team.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

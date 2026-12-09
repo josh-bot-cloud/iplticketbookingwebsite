@@ -2,9 +2,9 @@
 
 A responsive IPL ticket-booking demo built with React, JSX, Vite, and Supabase. The SQL sample fixtures are illustrative, not official IPL announcements. This fan-made app is not affiliated with the IPL or any team, does not collect payment, and does not issue real tickets.
 
-## Open the website directly
+## Open the live website
 
-`index.html` is a separate standalone demo that still uses local sample data. To use live Supabase matches and bookings, run the React app as described below and open `/react.html`.
+The Supabase-connected app is served by Vite; opening `index.html` directly from File Explorer will not connect to Supabase. On Windows, double-click `start-app.bat` to start the server and open the app. You can also start it from a terminal as described below, then open `http://localhost:5173/`. The old standalone sample page is preserved as `standalone.html` and does not show live seat counts.
 
 ## Set up Supabase
 
@@ -36,19 +36,19 @@ A responsive IPL ticket-booking demo built with React, JSX, Vite, and Supabase. 
    npm run dev
    ```
 
-5. Open `http://localhost:5173/react.html` to view the React version.
+5. Open `http://localhost:5173/` to view the live React app. `/react.html` remains an alternate entry.
 6. To stop the server, focus the terminal and press **Ctrl+C**.
 
 If PowerShell blocks `npm.ps1` because of its execution policy, use `npm.cmd install` and `npm.cmd run dev` instead.
 
-To create and preview a production React build, run `npm run build`, then `npm run preview`, and open the `/react.html` URL.
+To create and preview a production React build, run `npm run build`, then `npm run preview`, and open the root URL.
 
 ## Verify the booking flow
 
-1. Open `http://localhost:5173/react.html`; the fixture cards and prices should load from `public.matches`.
+1. Open `http://localhost:5173/`; the fixture cards and prices should load from `public.matches`.
 2. Select a match, choose a stand, and submit valid name, email, phone, and ticket quantity details.
 3. On success, the confirmation appears in the page. In the Supabase **Table Editor**, confirm that a row was added to `bookings` and that the same match's `available_seats` decreased.
-4. Open `/react.html` in a second browser tab and verify that the displayed seats refresh when a booking is made in the first tab. `matches` updates are subscribed through Supabase Realtime.
+4. Open the root URL in a second browser tab and verify that the displayed seats refresh when a booking is made in the first tab. `matches` updates are subscribed through Supabase Realtime.
 5. To verify the oversell guard, temporarily reduce a fixture's `available_seats` to `1` in the Table Editor, then try booking two seats for it. The database function must reject the booking and keep the count at `1`.
 
 The `book_tickets` PostgreSQL function performs the guarded seat decrement and booking insert in one transaction. If either step fails, both changes roll back. Table RLS allows public match reads but does not permit direct access to booking rows; the browser can invoke only the validated booking function. The recent-bookings UI shows confirmations from the current page session only.
@@ -59,6 +59,8 @@ The `book_tickets` PostgreSQL function performs the guarded seat decrement and b
 IPL-TICKET-BOOKING/
 ├── index.html
 ├── react.html
+├── standalone.html
+├── start-app.bat
 ├── app.js
 ├── .env.example
 ├── package.json
@@ -88,4 +90,4 @@ IPL-TICKET-BOOKING/
 - `src/supabase.js` reads the Vite environment variables; the browser uses only the Supabase publishable key.
 - Submitting the form calls `book_tickets`; PostgreSQL validates the details and atomically reserves seats and inserts the booking.
 - Selecting a team card filters the lineup. Recent booking confirmations remain in page memory; booking records are stored in Supabase.
-- `src/App.css` imports the shared styles in `CSS/style.css` and adds React-specific adjustments. The root `index.html` remains a standalone version for direct file opening.
+- `src/App.css` imports the shared styles in `CSS/style.css` and adds React-specific adjustments. `standalone.html` is retained as a separate sample-only version.

@@ -174,12 +174,12 @@ if (scheduleGrid) {
 if (document.getElementById('fixtureGrid')) {
     (() => {
         const matchData = {
-            "RCB vs MI": { home: "Royal Challengers Bengaluru", away: "Mumbai Indians", date: "Apr 10 · sample", time: "7:30 PM IST", venue: "M. Chinnaswamy Stadium", city: "Bengaluru" },
-            "CSK vs KKR": { home: "Chennai Super Kings", away: "Kolkata Knight Riders", date: "Apr 11 · sample", time: "7:30 PM IST", venue: "M. A. Chidambaram Stadium", city: "Chennai" },
-            "DC vs SRH": { home: "Delhi Capitals", away: "Sunrisers Hyderabad", date: "Apr 12 · sample", time: "3:30 PM IST", venue: "Arun Jaitley Stadium", city: "Delhi" },
-            "RR vs PBKS": { home: "Rajasthan Royals", away: "Punjab Kings", date: "Apr 13 · sample", time: "7:30 PM IST", venue: "Sawai Mansingh Stadium", city: "Jaipur" },
-            "SRH vs CSK": { home: "Sunrisers Hyderabad", away: "Chennai Super Kings", date: "Apr 14 · sample", time: "7:30 PM IST", venue: "Rajiv Gandhi International Stadium", city: "Hyderabad" },
-            "KKR vs RCB": { home: "Kolkata Knight Riders", away: "Royal Challengers Bengaluru", date: "Apr 15 · sample", time: "7:30 PM IST", venue: "Eden Gardens", city: "Kolkata" }
+            "RCB vs MI": { home: "Royal Challengers Bengaluru", away: "Mumbai Indians", date: "Apr 10, 2027 · sample", time: "7:30 PM IST", venue: "M. Chinnaswamy Stadium", city: "Bengaluru" },
+            "CSK vs KKR": { home: "Chennai Super Kings", away: "Kolkata Knight Riders", date: "Apr 11, 2027 · sample", time: "7:30 PM IST", venue: "M. A. Chidambaram Stadium", city: "Chennai" },
+            "RR vs SRH": { home: "Rajasthan Royals", away: "Sunrisers Hyderabad", date: "Apr 12, 2027 · sample", time: "3:30 PM IST", venue: "Sawai Mansingh Stadium", city: "Jaipur" },
+            "SRH vs CSK": { home: "Sunrisers Hyderabad", away: "Chennai Super Kings", date: "Apr 14, 2027 · sample", time: "7:30 PM IST", venue: "Rajiv Gandhi International Stadium", city: "Hyderabad" },
+            "KKR vs RCB": { home: "Kolkata Knight Riders", away: "Royal Challengers Bengaluru", date: "Apr 15, 2027 · sample", time: "7:30 PM IST", venue: "Eden Gardens", city: "Kolkata" },
+            "MI vs RR": { home: "Mumbai Indians", away: "Rajasthan Royals", date: "Apr 16, 2027 · sample", time: "7:30 PM IST", venue: "Wankhede Stadium", city: "Mumbai" }
         };
 
         const teamColors = {
@@ -271,14 +271,14 @@ if (document.getElementById('fixtureGrid')) {
                 card.style.setProperty("--photo-position", photo.position);
                 card.innerHTML = `
                     <span class="fixture-photo"><img src="${photo.src}" alt="${photo.alt}" loading="lazy"><span class="fixture-photo-caption">${photo.caption}</span></span>
-                    <span class="fixture-topline"><span>DEMO MATCH ${String(index + 1).padStart(2, "0")}</span><span class="sample-dot">SAMPLE</span></span>
+                    <span class="fixture-topline"><span>UPCOMING SAMPLE MATCH ${String(index + 1).padStart(2, "0")}</span><span class="sample-dot">SAMPLE</span></span>
                     <span class="matchup">
                         <span class="team-side"><span class="team-emblem" style="--team-color: ${teamColors[homeCode]}" aria-hidden="true"><svg class="team-emblem-icon" viewBox="0 0 48 48"><path d="${teamLogoPaths[homeCode]}"></path></svg><strong>${homeCode}</strong></span><strong>${match.home}</strong><small>${homeCode}</small></span>
                         <span class="versus">VS</span>
                         <span class="team-side"><span class="team-emblem" style="--team-color: ${teamColors[awayCode]}" aria-hidden="true"><svg class="team-emblem-icon" viewBox="0 0 48 48"><path d="${teamLogoPaths[awayCode]}"></path></svg><strong>${awayCode}</strong></span><strong>${match.away}</strong><small>${awayCode}</small></span>
                     </span>
                     <span class="match-meta"><span><i>◷</i><span><strong>${match.date}</strong><small>${match.time}</small></span></span><span><i>⌖</i><span><strong>${match.venue}</strong><small>${match.city}</small></span></span></span>
-                    <span class="fixture-bottom"><span>Dates & prices are demo placeholders</span><span class="fixture-link">Book tickets ↗</span></span>
+                    <span class="fixture-bottom"><span class="fixture-prices"><strong>Ticket prices / ticket</strong><small>General ₹1,500 · Premium ₹2,800 · VIP ₹4,500</small></span><span class="fixture-link">Book tickets ↗</span></span>
                 `;
 
                 card.addEventListener("click", () => {
@@ -392,10 +392,13 @@ if (document.getElementById('fixtureGrid')) {
 
             const pricePerTicket = standPrices[stand];
             const total = pricePerTicket * ticketCount;
-            bookingSummary.textContent = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. ₹${pricePerTicket.toLocaleString("en-IN")} per ticket · Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
+            const confirmation = `Demo booking saved. ${name}, your preview is for ${ticketCount} ticket(s) in ${stand} for ${match}. ₹${pricePerTicket.toLocaleString("en-IN")} per ticket · Demo total: ₹${total.toLocaleString("en-IN")}. No payment or real ticket was issued.`;
             showToast("Demo booking confirmed!");
             renderBookings();
             bookingForm.reset();
+            setTimeout(() => {
+                bookingSummary.textContent = confirmation;
+            }, 0);
         });
 
         renderFixtureCards();

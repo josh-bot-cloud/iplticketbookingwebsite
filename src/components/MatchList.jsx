@@ -5,7 +5,7 @@ export default function MatchList({
   matches,
   teams,
   teamColors,
-  ticketPrices,
+  standOptions,
   selectedMatchId,
   onSelectMatch,
   filter,
@@ -57,7 +57,7 @@ export default function MatchList({
             key={match.id}
             match={match}
             teamColors={teamColors}
-            ticketPrices={ticketPrices}
+            standOptions={standOptions}
             selected={selectedMatchId === match.id}
             onSelect={onSelectMatch}
           />

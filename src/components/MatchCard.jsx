@@ -33,7 +33,7 @@ export default function MatchCard({
   selected,
   onSelect,
   teamColors,
-  ticketPrices
+  standOptions
 }) {
   return (
     <button
@@ -89,13 +89,14 @@ export default function MatchCard({
         <span className="fixture-prices">
           <strong>Ticket prices / ticket</strong>
           <small>
-            {ticketPrices
+            {standOptions
               .map(
-                ({ label, price }) =>
-                  `${label} ₹${price.toLocaleString("en-IN")}`
+                ({ label, stand }) =>
+                  `${label} ₹${Number(match.prices[stand]).toLocaleString("en-IN")}`
               )
               .join(" · ")}
           </small>
+          <small>{match.availableSeats.toLocaleString("en-IN")} seats available</small>
         </span>
         <span className="fixture-link">Choose match ↗</span>
       </span>

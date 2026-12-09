@@ -1523,6 +1523,21 @@ footer .brand-mark {
     transition: opacity 0.4s;
 }
 
+.fixture-prices {
+    display: grid;
+    gap: 2px;
+}
+
+.fixture-prices strong {
+    color: #e8effa;
+    font-size: 0.8rem;
+}
+
+.fixture-prices small {
+    color: #9eafc5;
+    font-size: 0.72rem;
+}
+
 #toast.show {
     visibility: visible;
     opacity: 1;

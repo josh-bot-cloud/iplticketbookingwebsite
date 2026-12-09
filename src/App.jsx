@@ -1,25 +1,17 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Hero from "./components/Hero.jsx";
 import MatchList from "./components/MatchList.jsx";
 import Navbar from "./components/Navbar.jsx";
+import { supabase, supabaseConfigError } from "./supabase.js";
 import "./App.css";
 
 import fireworksImage from "../assets/matches/stadium-fireworks.jpg";
 import nightMatchImage from "../assets/matches/night-cricket-match.jpg";
 
-const teams = [
-  { code: "CSK", name: "Chennai Super Kings", city: "Chennai" },
-  { code: "MI", name: "Mumbai Indians", city: "Mumbai" },
-  { code: "RCB", name: "Royal Challengers Bengaluru", city: "Bengaluru" },
-  { code: "KKR", name: "Kolkata Knight Riders", city: "Kolkata" },
-  { code: "RR", name: "Rajasthan Royals", city: "Jaipur" },
-  { code: "SRH", name: "Sunrisers Hyderabad", city: "Hyderabad" }
-];
-
-const ticketPrices = [
-  { stand: "General Stand", label: "General", price: 1500 },
-  { stand: "Premium Stand", label: "Premium", price: 2800 },
-  { stand: "VIP Stand", label: "VIP", price: 4500 }
+const standOptions = [
+  { stand: "General Stand", label: "General", priceColumn: "general_price" },
+  { stand: "Premium Stand", label: "Premium", priceColumn: "premium_price" },
+  { stand: "VIP Stand", label: "VIP", priceColumn: "vip_price" }
 ];
 
 const teamColors = {
@@ -31,110 +23,150 @@ const teamColors = {
   SRH: "#ff812e"
 };
 
-const matches = [
-  {
-    id: "rcb-mi",
-    homeCode: "RCB",
-    home: "Royal Challengers Bengaluru",
-    awayCode: "MI",
-    away: "Mumbai Indians",
-    date: "Apr 10, 2027 · sample",
-    time: "7:30 PM IST",
-    venue: "M. Chinnaswamy Stadium",
-    city: "Bengaluru",
-    image: fireworksImage,
-    imageAlt: "Colorful fireworks above a packed stadium at night",
-    imageCaption: "MATCHDAY CELEBRATION"
-  },
-  {
-    id: "csk-kkr",
-    homeCode: "CSK",
-    home: "Chennai Super Kings",
-    awayCode: "KKR",
-    away: "Kolkata Knight Riders",
-    date: "Apr 11, 2027 · sample",
-    time: "7:30 PM IST",
-    venue: "M. A. Chidambaram Stadium",
-    city: "Chennai",
-    image: nightMatchImage,
-    imageAlt: "Night cricket match at a packed professional stadium",
-    imageCaption: "PRO MATCHDAY ATMOSPHERE"
-  },
-  {
-    id: "rr-srh",
-    homeCode: "RR",
-    home: "Rajasthan Royals",
-    awayCode: "SRH",
-    away: "Sunrisers Hyderabad",
-    date: "Apr 12, 2027 · sample",
-    time: "3:30 PM IST",
-    venue: "Sawai Mansingh Stadium",
-    city: "Jaipur",
-    image: nightMatchImage,
-    imageAlt: "Night cricket match at a packed professional stadium",
-    imageCaption: "PRO MATCHDAY ATMOSPHERE"
-  },
-  {
-    id: "srh-csk",
-    homeCode: "SRH",
-    home: "Sunrisers Hyderabad",
-    awayCode: "CSK",
-    away: "Chennai Super Kings",
-    date: "Apr 14, 2027 · sample",
-    time: "7:30 PM IST",
-    venue: "Rajiv Gandhi International Stadium",
-    city: "Hyderabad",
-    image: nightMatchImage,
-    imageAlt: "Night cricket match at a packed professional stadium",
-    imageCaption: "PRO MATCHDAY ATMOSPHERE"
-  },
-  {
-    id: "kkr-rcb",
-    homeCode: "KKR",
-    home: "Kolkata Knight Riders",
-    awayCode: "RCB",
-    away: "Royal Challengers Bengaluru",
-    date: "Apr 15, 2027 · sample",
-    time: "7:30 PM IST",
-    venue: "Eden Gardens",
-    city: "Kolkata",
-    image: fireworksImage,
-    imageAlt: "Colorful fireworks above a packed stadium at night",
-    imageCaption: "MATCHDAY CELEBRATION"
-  },
-  {
-    id: "mi-rr",
-    homeCode: "MI",
-    home: "Mumbai Indians",
-    awayCode: "RR",
-    away: "Rajasthan Royals",
-    date: "Apr 16, 2027 · sample",
-    time: "7:30 PM IST",
-    venue: "Wankhede Stadium",
-    city: "Mumbai",
-    image: nightMatchImage,
-    imageAlt: "Night cricket match at a packed professional stadium",
-    imageCaption: "PRO MATCHDAY ATMOSPHERE"
-  }
-];
+const matchDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "Asia/Kolkata"
+});
 
-const standPrices = Object.fromEntries(
-  ticketPrices.map(({ stand, price }) => [stand, price])
-);
+const matchTimeFormatter = new Intl.DateTimeFormat("en-IN", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Kolkata"
+});
 
-const initialStandings = [...teams];
+function mapMatch(row) {
+  const isRcbMatch = row.home_code === "RCB" || row.away_code === "RCB";
+  const matchDate = new Date(row.match_date);
+
+  return {
+    id: row.id,
+    homeCode: row.home_code,
+    home: row.home_team,
+    awayCode: row.away_code,
+    away: row.away_team,
+    date: `${matchDateFormatter.format(matchDate)} · sample`,
+    time: `${matchTimeFormatter.format(matchDate)} IST`,
+    venue: row.venue,
+    city: row.city,
+    availableSeats: row.available_seats,
+    image: isRcbMatch ? fireworksImage : nightMatchImage,
+    imageAlt: isRcbMatch
+      ? "Colorful fireworks above a packed stadium at night"
+      : "Night cricket match at a packed professional stadium",
+    imageCaption: isRcbMatch
+      ? "MATCHDAY CELEBRATION"
+      : "PRO MATCHDAY ATMOSPHERE",
+    prices: Object.fromEntries(
+      standOptions.map(({ stand, priceColumn }) => [stand, row[priceColumn]])
+    )
+  };
+}
 
 function App() {
   const [matchFilter, setMatchFilter] = useState("all");
   const [view, setView] = useState("grid");
+  const [matches, setMatches] = useState([]);
+  const [matchesLoading, setMatchesLoading] = useState(true);
+  const [matchesError, setMatchesError] = useState("");
   const [selectedMatchId, setSelectedMatchId] = useState("");
   const [stand, setStand] = useState("");
   const [ticketCount, setTicketCount] = useState(1);
   const [bookingMessage, setBookingMessage] = useState("");
+  const [bookingInProgress, setBookingInProgress] = useState(false);
   const [bookings, setBookings] = useState([]);
 
+  useEffect(() => {
+    if (!supabase) {
+      setMatchesError(supabaseConfigError);
+      setMatchesLoading(false);
+      return undefined;
+    }
+
+    let active = true;
+    const fetchMatches = async (initialLoad = false) => {
+      if (initialLoad && active) {
+        setMatchesLoading(true);
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from("matches")
+          .select("*")
+          .order("match_date", { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        if (active) {
+          setMatches(data.map(mapMatch));
+          setMatchesError("");
+        }
+      } catch (error) {
+        console.error("Could not load matches from Supabase.", error);
+        if (active) {
+          setMatchesError(error.message || "Could not load matches.");
+        }
+      } finally {
+        if (initialLoad && active) {
+          setMatchesLoading(false);
+        }
+      }
+    };
+
+    void fetchMatches(true);
+
+    const channel = supabase
+      .channel("matches-live")
+      .on(
+        "postgres_changes",
+        { event: "*", schema: "public", table: "matches" },
+        () => {
+          void fetchMatches();
+        }
+      )
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          const message = "Live match updates could not be connected.";
+          console.error(message, status);
+          if (active) {
+            setMatchesError(message);
+          }
+        }
+      });
+
+    return () => {
+      active = false;
+      void supabase.removeChannel(channel);
+    };
+  }, []);
+
+  const teams = useMemo(() => {
+    const teamsByCode = new Map();
+    matches.forEach((match) => {
+      const homeTeam = teamsByCode.get(match.homeCode);
+      teamsByCode.set(match.homeCode, {
+        ...homeTeam,
+        code: match.homeCode,
+        name: match.home,
+        city: match.city
+      });
+      if (!teamsByCode.has(match.awayCode)) {
+        teamsByCode.set(match.awayCode, {
+          code: match.awayCode,
+          name: match.away,
+          city: ""
+        });
+      }
+    });
+    return Array.from(teamsByCode.values());
+  }, [matches]);
+
   const selectedMatch = matches.find((match) => match.id === selectedMatchId);
-  const pricePerTicket = standPrices[stand] || 0;
+  const pricePerTicket = selectedMatch?.prices[stand] || 0;
   const total = pricePerTicket * ticketCount;
 
   function selectTeam(code) {
@@ -142,33 +174,89 @@ function App() {
     document.getElementById("matches")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  function submitBooking(event) {
+  async function submitBooking(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") || "").trim();
     const email = String(formData.get("email") || "").trim();
     const phone = String(formData.get("phone") || "").trim();
+    const ticketQuantity = Number(formData.get("ticketCount"));
 
-    if (!selectedMatch || !name || !email || !phone || !stand) {
+    if (
+      !selectedMatch ||
+      name.length < 2 ||
+      name.length > 80 ||
+      !email ||
+      !/^[0-9+()\s-]{7,20}$/.test(phone) ||
+      !stand ||
+      !selectedMatch.prices[stand] ||
+      !Number.isInteger(ticketQuantity) ||
+      ticketQuantity < 1 ||
+      ticketQuantity > 5
+    ) {
       setBookingMessage("Please complete your details and choose a match and stand.");
       return;
     }
 
-    const booking = {
-      name,
-      match: `${selectedMatch.homeCode} vs ${selectedMatch.awayCode}`,
-      stand,
-      ticketCount
-    };
+    if (!supabase) {
+      setBookingMessage(supabaseConfigError);
+      return;
+    }
 
-    setBookings((currentBookings) => [booking, ...currentBookings]);
-    setBookingMessage(
-      `Demo booking confirmed, ${name}! Your preview is for ${ticketCount} ${
-        ticketCount === 1 ? "ticket" : "tickets"
-      } in ${stand} for ${booking.match}. Estimated total: ₹${total.toLocaleString(
-        "en-IN"
-      )}. No payment was collected and no real ticket was issued.`
-    );
+    if (ticketQuantity > selectedMatch.availableSeats) {
+      setBookingMessage("There are not enough seats available for this match.");
+      return;
+    }
+
+    setBookingInProgress(true);
+    setBookingMessage("");
+    try {
+      const { data, error } = await supabase.rpc("book_tickets", {
+        p_match_id: selectedMatch.id,
+        p_customer_name: name,
+        p_customer_email: email,
+        p_customer_phone: phone,
+        p_ticket_count: ticketQuantity,
+        p_stand_category: stand
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      const result = Array.isArray(data) ? data[0] : data;
+      if (!result) {
+        throw new Error("Supabase did not return a booking confirmation.");
+      }
+
+      const booking = {
+        id: result.booking_id,
+        name,
+        match: `${selectedMatch.homeCode} vs ${selectedMatch.awayCode}`,
+        stand,
+        ticketCount: ticketQuantity
+      };
+      setBookings((currentBookings) => [booking, ...currentBookings]);
+      setMatches((currentMatches) =>
+        currentMatches.map((match) =>
+          match.id === result.match_id
+            ? { ...match, availableSeats: result.available_seats }
+            : match
+        )
+      );
+      setBookingMessage(
+        `Booking confirmed, ${name}! ${ticketQuantity} ${
+          ticketQuantity === 1 ? "ticket" : "tickets"
+        } in ${stand} for ${booking.match}. Total: ₹${Number(
+          result.total_price
+        ).toLocaleString("en-IN")}.`
+      );
+    } catch (error) {
+      console.error("Could not complete the ticket booking.", error);
+      setBookingMessage(error.message || "Booking failed. Please try again.");
+    } finally {
+      setBookingInProgress(false);
+    }
   }
 
   return (
@@ -200,11 +288,13 @@ function App() {
             </div>
             <span className="section-status"><i /> UPCOMING SAMPLE LISTINGS</span>
           </div>
+          {matchesLoading && <p role="status">Loading matches from Supabase…</p>}
+          {matchesError && <p role="alert">{matchesError}</p>}
           <MatchList
             matches={matches}
             teams={teams}
             teamColors={teamColors}
-            ticketPrices={ticketPrices}
+            standOptions={standOptions}
             selectedMatchId={selectedMatchId}
             onSelectMatch={(matchId) => {
               setSelectedMatchId(matchId);
@@ -258,7 +348,7 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {initialStandings.map((team, index) => (
+                {teams.map((team, index) => (
                   <tr key={team.code}>
                     <td>{index + 1}</td>
                     <th scope="row">
@@ -332,7 +422,7 @@ function App() {
                 <option value="">-- Select Match --</option>
                 {matches.map((match) => (
                   <option value={match.id} key={match.id}>
-                    {match.homeCode} vs {match.awayCode}
+                    {match.homeCode} vs {match.awayCode} · {match.availableSeats} seats
                   </option>
                 ))}
               </select>
@@ -398,15 +488,20 @@ function App() {
                 required
               >
                 <option value="">-- Select Stand Category --</option>
-                {ticketPrices.map(({ stand, label, price }) => (
+                {standOptions.map(({ stand, label }) => (
                   <option value={stand} key={stand}>
-                    {label} Stand — ₹{price.toLocaleString("en-IN")} per ticket
+                    {label} Stand — ₹
+                    {Number(selectedMatch?.prices[stand] || 0).toLocaleString("en-IN")} per ticket
                   </option>
                 ))}
               </select>
 
-              <button type="submit" className="btn primary">
-                Book Tickets
+              <button
+                type="submit"
+                className="btn primary"
+                disabled={bookingInProgress || matchesLoading || !selectedMatch}
+              >
+                {bookingInProgress ? "Booking…" : "Book Tickets"}
               </button>
               <p className="form-status" role="status" aria-live="polite">
                 {bookingMessage}
@@ -425,6 +520,8 @@ function App() {
                   ₹{pricePerTicket.toLocaleString("en-IN")} each × {ticketCount}
                   <br />
                   <strong>Estimated total: ₹{total.toLocaleString("en-IN")}</strong>
+                  <br />
+                  {selectedMatch.availableSeats.toLocaleString("en-IN")} seats currently available
                 </p>
               ) : (
                 <p aria-live="polite" aria-atomic="true">
@@ -444,8 +541,8 @@ function App() {
             {bookings.length === 0 ? (
               <li>No bookings yet. Your recent ticket confirmations will appear here.</li>
             ) : (
-              bookings.map((booking, index) => (
-                <li key={`${booking.match}-${index}`}>
+              bookings.map((booking) => (
+                <li key={booking.id}>
                   {booking.name} · {booking.ticketCount}{" "}
                   {booking.ticketCount === 1 ? "ticket" : "tickets"} for{" "}
                   {booking.match} · {booking.stand} · Demo only

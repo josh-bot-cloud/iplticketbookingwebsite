@@ -1,6 +1,18 @@
 import React from "react";
 
-export default function Hero() {
+export default function Hero({ matches, matchesLoading }) {
+  const featuredMatch = matches[0];
+  const availabilityLabel = matchesLoading
+    ? "Loading live seat availability…"
+    : featuredMatch
+      ? `${featuredMatch.homeCode} vs ${featuredMatch.awayCode} · LIVE`
+      : "Live seat availability";
+  const availabilityText = matchesLoading
+    ? "Loading…"
+    : featuredMatch
+      ? `${featuredMatch.availableSeats.toLocaleString("en-IN")} seats available`
+      : "Unavailable right now";
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
@@ -26,16 +38,16 @@ export default function Hero() {
           A fan-made demo experience · No official fixtures or real tickets
         </p>
       </div>
-      <div className="hero-art" aria-hidden="true">
-        <div className="stadium-orbit orbit-one" />
-        <div className="stadium-orbit orbit-two" />
-        <div className="hero-ball">IPL</div>
-        <div className="hero-art-caption">
+      <div className="hero-art">
+        <div className="stadium-orbit orbit-one" aria-hidden="true" />
+        <div className="stadium-orbit orbit-two" aria-hidden="true" />
+        <div className="hero-ball" aria-hidden="true">IPL</div>
+        <div className="hero-art-caption" aria-hidden="true">
           <span>✦</span> SIX TEAMS. ONE LEAGUE.
         </div>
-        <div className="hero-score">
-          <span>THE NEXT MATCHDAY</span>
-          <strong>STARTS HERE</strong>
+        <div className="hero-score" aria-live="polite">
+          <span>{availabilityLabel}</span>
+          <strong>{availabilityText}</strong>
         </div>
       </div>
     </section>

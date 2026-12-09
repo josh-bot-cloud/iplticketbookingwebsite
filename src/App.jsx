@@ -263,7 +263,7 @@ function App() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero matches={matches} matchesLoading={matchesLoading} />
 
         <section className="notice-strip" aria-label="Schedule information">
           <span className="notice-icon" aria-hidden="true">i</span>
